@@ -1,0 +1,42 @@
+name: Bug report
+description: Something in the hub or the setup guide is broken or wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please do not paste passwords or account cookies.
+  - type: input
+    id: version
+    attributes:
+      label: Hub version
+      description: Shown in the menu title / Info tab.
+      placeholder: v1.2.0
+    validations: { required: true }
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options: [Windows, Android, iPhone, Other]
+    validations: { required: true }
+  - type: input
+    id: executor
+    attributes:
+      label: Executor and version
+      placeholder: JJSploit 2026.11 / Arceus X Neo ...
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Steps, current tab, toggles enabled.
+    validations: { required: true }
+  - type: textarea
+    id: console
+    attributes:
+      label: Console output
+      description: Errors from the executor console (red lines).
+      render: text
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
