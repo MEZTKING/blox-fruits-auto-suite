@@ -151,6 +151,7 @@ For raids, mastery, sea events and V4 follow the "Recommended usage" section in
 | One-liner errors on `HttpGet` | Use the copy-paste method from Step 3. |
 | Script executes but no menu | Wait 3–5 seconds; if still nothing, re-execute after your character has fully loaded. |
 | Mobile: cannot paste | Long-press the executor's code box → Paste. Some keyboards hide the clipboard button — use Gboard's clipboard. |
+| JJSploit: "taking longer than expected to attach" | Close both. Install the x64 VC++ runtime, run JJSploit as administrator, and make sure Roblox came from roblox.com — the Microsoft Store version blocks injectors. Whitelist Documents/JJSploit in Defender. If it still fails, use Xeno. |
 | Kicked / "exploit detected" | Usually a temporary executor detection; rejoin and try again, or use the other executor. |
 | `CommF_ remote not found` notification | You executed before the game loaded. Re-execute once your character is in the world. |
 
