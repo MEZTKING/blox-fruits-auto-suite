@@ -1,5 +1,5 @@
 {
-  "version": "1.1.1",
+  "version": "1.1.2",
   "url": "https://raw.githubusercontent.com/MEZTKING/blox-fruits-auto-suite/main/BloxFruitsAuto.lua",
-  "notes": "Chest collection is now independent of Auto Farm and uses touch collection; works with chests as workspace children. Also clarifies Auto Farm behaviour."
+  "notes": "Survival update: auto retreat at low HP, auto Ken, auto respawn and return-to-anchor after death, plus standalone chest fixes retained."
 }

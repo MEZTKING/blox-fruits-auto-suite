@@ -36,7 +36,7 @@ The menu opens on the **Farm** tab. Toggles save themselves to
 | Tab | What it does |
 | --- | --- |
 | **Farm** | Auto quest accept/turn-in, auto accept reward, selected-mob farming, "everything nearby", bring-mob, teleports to targets. Chests/fruits are on the same tab but work independently of Auto Farm. |
-| **Combat** | Fast attack (tool activation and/or `CommE` remote), adjustable attack delay, auto skills Z/X/C/V, auto Haki, auto weapon equip. |
+| **Combat** | Fast attack, adjustable delay, auto skills Z/X/C/V, auto Haki/Ken, auto weapon equip, auto retreat at low HP, auto respawn and return. |
 | **Raid** | Auto buy chip, auto start raid, teleport to the raid NPC, auto chest/reward pickup, fast attack inside raids. |
 | **Mastery** | Equips a chosen fruit, spams its attacks/skills at nearby enemies, optional farm assist. |
 | **Sea Events** | Detects Terrorshark / Sea Beast / Leviathan and similar, unseats you, teleports onto the target and fights; auto-deploys a boat and cruises when idle. |

@@ -3,7 +3,7 @@
   ⚔️  BLOX FRUITS AUTO SUITE  ⚔️
   Auto Farm • Fast Attack • Auto Raid • Fruit Mastery • Sea Events • Race V4
 --------------------------------------------------------------------------------
-  Version : 1.1.1
+  Version : 1.1.2
   Type    : Script Hub (single file, no external dependencies)
   Tested on executor API : Delta / Fluxus / Hydrogen / Arceus X / AWP style
 --------------------------------------------------------------------------------
@@ -70,7 +70,7 @@ local CommE = Remotes and Remotes:FindFirstChild("CommE")
 -- CONFIG (everything here is saved/loaded by the Settings tab)
 --==============================================================================
 local Config = {
-	Version = "1.1.1",
+	Version = "1.1.2",
 	AutoUpdate = true,
 	UpdateBase = "https://raw.githubusercontent.com/MEZTKING/blox-fruits-auto-suite/main/",
 
@@ -96,6 +96,12 @@ local Config = {
 	SkillC = true,
 	SkillV = false,
 	AutoHaki = false,
+	AutoKen = false,
+	AutoRetreat = true,
+	RetreatAt = 35,
+	HealTo = 65,
+	AutoRespawn = true,
+	ReturnAfterDeath = true,
 	AutoEquip = false,
 
 	-- Raid
@@ -1329,6 +1335,7 @@ local State = {
 	BadQuests = {},
 	MasteryNotified = false,
 	HookBusy = false,
+	Dead = false,
 }
 
 local function onceNotify(id, title, text, cooldown)
@@ -1347,6 +1354,83 @@ end
 
 local function currentSea()
 	return SEA or 0
+end
+
+--==============================================================================
+-- SURVIVAL (retreat / respawn / return)
+--==============================================================================
+local Survival = { retreating = false, anchor = nil, dead = false }
+
+function Survival.busy()
+	return Survival.retreating or Survival.dead
+end
+
+function Survival.setAnchor(pos)
+	if pos and not Survival.busy() then
+		Survival.anchor = pos
+	end
+end
+
+function Survival.onDeath()
+	if Survival.dead then
+		return
+	end
+	Survival.dead = true
+	Survival.retreating = false
+	if Config.HopOnDeath or not Config.AutoRespawn then
+		return
+	end
+	notify("Death", "Respawning and returning...")
+	task.delay(2, function()
+		if not Survival.dead then
+			return
+		end
+		invoke("Respawn")
+		task.delay(6, function()
+			if Survival.dead then
+				invoke("Respawn")
+			end
+		end)
+	end)
+end
+
+function Survival.onSpawn(char)
+	task.spawn(function()
+		local hrp = char and char:WaitForChild("HumanoidRootPart", 12)
+		task.wait(1.2)
+		Survival.dead = false
+		if Config.ReturnAfterDeath and Survival.anchor and hrp then
+			teleportTo(Survival.anchor, true, 5)
+		end
+	end)
+end
+
+function Survival.tick()
+	local hum = getHum()
+	local hrp = getHRP()
+	if not hum or hum.Health <= 0 or not hrp then
+		return
+	end
+	local maxHealth = hum.MaxHealth > 0 and hum.MaxHealth or 100
+	local percent = (hum.Health / maxHealth) * 100
+
+	if Config.AutoRetreat and not Survival.retreating and percent < Config.RetreatAt then
+		Survival.retreating = true
+		if not Survival.anchor then
+			Survival.anchor = hrp.Position
+		end
+		notify("Retreat", "Low health (" .. math.floor(percent) .. "%) - backing off.")
+	end
+
+	if Survival.retreating then
+		local base = Survival.anchor or hrp.Position
+		hrp.CFrame = CFrame.new(base + Vector3.new(0, 90, 0))
+		if percent >= Config.HealTo then
+			Survival.retreating = false
+			teleportTo(base, true, 4)
+			notify("Retreat", "Health recovered, back to farming.")
+		end
+	end
 end
 
 --==============================================================================
@@ -1463,7 +1547,7 @@ function Loot.tick()
 	if not (Config.AutoChest or Config.AutoFruit) then
 		return
 	end
-	if not humanoidAlive() then
+	if not humanoidAlive() or Survival.busy() then
 		return
 	end
 
@@ -1618,7 +1702,7 @@ function Farm.tick()
 	if not Config.AutoFarm then
 		return
 	end
-	if not humanoidAlive() then
+	if not humanoidAlive() or Survival.busy() then
 		return
 	end
 
@@ -1659,6 +1743,7 @@ function Farm.tick()
 		end
 	end
 	if enemy then
+		Survival.setAnchor(enemy.root.Position)
 		if distance > 90 then
 			teleportTo(enemy.root.Position, false, 6)
 			task.wait(0.28)
@@ -1683,6 +1768,7 @@ end
 local lastSkill = 0
 local lastHaki = 0
 local lastV4 = 0
+local lastKen = 0
 
 local function combatTick()
 	if not humanoidAlive() then
@@ -1722,6 +1808,13 @@ local function combatTick()
 	if Config.AutoHaki and os.clock() - lastHaki > 5 then
 		lastHaki = os.clock()
 		pressKey("J")
+	end
+
+	if Config.AutoKen and os.clock() - lastKen > 6 then
+		lastKen = os.clock()
+		if getNearestEnemy(nil, 120) then
+			pressKey("K")
+		end
 	end
 
 	if Config.AutoV4Skill and os.clock() - lastV4 > 6 then
@@ -1771,7 +1864,7 @@ function Raid.tick()
 		raidFails = 0
 		return
 	end
-	if not humanoidAlive() then
+	if not humanoidAlive() or Survival.busy() then
 		return
 	end
 
@@ -1847,7 +1940,7 @@ function Mastery.tick()
 	if not Config.AutoMastery then
 		return
 	end
-	if not humanoidAlive() then
+	if not humanoidAlive() or Survival.busy() then
 		return
 	end
 	local want = Config.MasteryFruit
@@ -1865,6 +1958,7 @@ function Mastery.tick()
 	if Config.MasteryWithFarm and not Config.AutoFarm then
 		local enemy = Config.SeaEvent and nearestSeaBeast() or getNearestEnemy(nil, 100000)
 		if enemy then
+			Survival.setAnchor(enemy.root.Position)
 			local hrp = getHRP()
 			if hrp and (hrp.Position - enemy.root.Position).Magnitude > 60 then
 				teleportTo(enemy.root.Position, true, 8)
@@ -1919,13 +2013,14 @@ function Sea.tick()
 	if not Config.SeaEvent then
 		return
 	end
-	if not humanoidAlive() then
+	if not humanoidAlive() or Survival.busy() then
 		return
 	end
 
 	local hum = getHum()
 	local beast = nearestSeaBeast()
 	if beast then
+		Survival.setAnchor(beast.root.Position)
 		holdKey("W", false)
 		if hum and hum.Sit then
 			hum.Sit = false
@@ -2005,7 +2100,7 @@ function V4.tick()
 	if not (Config.AutoV4 or Config.AutoTrial) then
 		return
 	end
-	if not humanoidAlive() then
+	if not humanoidAlive() or Survival.busy() then
 		return
 	end
 	if not inTemple() then
@@ -2024,6 +2119,7 @@ function V4.tick()
 		end
 		local hrp = getHRP()
 		if trialEnemy and hrp then
+			Survival.setAnchor(trialEnemy.root.Position)
 			if (hrp.Position - trialEnemy.root.Position).Magnitude > 60 then
 				teleportTo(trialEnemy.root.Position, true, 5)
 			else
@@ -2144,6 +2240,7 @@ local function bindCharacter(char)
 		deathConn:Disconnect()
 	end
 	deathConn = hum.Died:Connect(function()
+		Survival.onDeath()
 		if not Config.HopOnDeath or State.HookBusy then
 			return
 		end
@@ -2158,8 +2255,15 @@ end
 
 if LocalPlayer.Character then
 	bindCharacter(LocalPlayer.Character)
+	local hrp = LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+	if hrp then
+		Survival.anchor = hrp.Position
+	end
 end
-LocalPlayer.CharacterAdded:Connect(bindCharacter)
+LocalPlayer.CharacterAdded:Connect(function(char)
+	bindCharacter(char)
+	Survival.onSpawn(char)
+end)
 local runUpdate
 
 --==============================================================================
@@ -2229,6 +2333,14 @@ toggle(CombatPage, "Skill V", "SkillV")
 toggle(CombatPage, "Auto Haki (J)", "AutoHaki")
 toggle(CombatPage, "Auto Equip Weapon", "AutoEquip")
 paragraph(CombatPage, "Skills only fire while an enemy is within 90 studs. Haki is toggled every 5s.")
+
+section(CombatPage, "Survival")
+toggle(CombatPage, "Auto Retreat When Low HP", "AutoRetreat")
+slider(CombatPage, "Retreat Below HP %", "RetreatAt", 10, 70, 5, "%")
+toggle(CombatPage, "Auto Respawn", "AutoRespawn")
+toggle(CombatPage, "Return After Respawn", "ReturnAfterDeath")
+toggle(CombatPage, "Auto Ken Dodge (K)", "AutoKen")
+paragraph(CombatPage, "Retreat floats you above the fight until you heal, then drops you back. Respawn uses the game's respawn remote; Return teleports you back to where you died.")
 
 --==============================================================================
 -- RAID PAGE
@@ -2417,6 +2529,7 @@ button(SettingsPage, "Preset: Auto Farm", GOOD, function()
 		AutoFarm = true, FastAttack = true, AutoSkill = true, AutoQuest = true,
 		AutoReward = true, BringMob = true, AutoHaki = true, AutoEquip = true,
 		FarmMode = "Auto Quest", AutoChest = true, AutoFruit = true,
+		AutoRetreat = true, AutoRespawn = true, ReturnAfterDeath = true, AutoKen = true,
 	})
 	notify("Preset", "Auto Farm preset enabled.")
 end)
@@ -2424,6 +2537,7 @@ button(SettingsPage, "Preset: Raid", GOOD, function()
 	applyPreset({
 		AutoRaid = true, FastAttack = true, AutoSkill = true, AutoChest = true,
 		AutoBuyChip = true, AutoEquip = true,
+		AutoRetreat = true, AutoRespawn = true, ReturnAfterDeath = true, AutoKen = true,
 	})
 	notify("Preset", "Raid preset enabled.")
 end)
@@ -2431,6 +2545,7 @@ button(SettingsPage, "Preset: Mastery + Sea", GOOD, function()
 	applyPreset({
 		AutoMastery = true, MasteryWithFarm = true, SeaEvent = true,
 		FastAttack = true, AutoSkill = true, AutoHaki = true, AutoBoat = true,
+		AutoRetreat = true, AutoRespawn = true, ReturnAfterDeath = true, AutoKen = true,
 	})
 	notify("Preset", "Mastery + Sea preset enabled.")
 end)
@@ -2652,7 +2767,7 @@ task.spawn(function()
 	end
 end)
 
-for _, mod in ipairs({ Raid, Loot, Mastery, Sea, V4 }) do
+for _, mod in ipairs({ Raid, Loot, Mastery, Sea, V4, Survival }) do
 	task.spawn(function()
 		while alive() do
 			local ok, err = pcall(mod.tick)
