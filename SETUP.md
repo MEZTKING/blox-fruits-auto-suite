@@ -1,5 +1,7 @@
 # 🛠️ Start here — install an executor and run the script
 
+Project repo: <https://github.com/MEZTKING/blox-fruits-auto-suite>
+
 A `.lua` file cannot run on its own. Roblox needs an **executor** — a small app
 that attaches to the Roblox client and runs Lua for you. This page walks through
 the whole thing once, in order.

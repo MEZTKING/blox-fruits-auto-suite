@@ -1,5 +1,7 @@
 # ⚔️ Blox Fruits Auto Suite
 
+**Repo:** <https://github.com/MEZTKING/blox-fruits-auto-suite> · **Release:** <https://github.com/MEZTKING/blox-fruits-auto-suite/releases/latest>
+
 A single-file Blox Fruits automation hub for mobile and PC executors: auto farm,
 fast attack, auto raid, fruit mastery, sea events and Race V4 helpers — with a
 draggable, mobile-scaled UI, keyboard shortcuts, config saving and ESP.
