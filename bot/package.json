@@ -1,0 +1,8 @@
+{
+  "name": "blox-fruits-bot-maker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Creates Roblox accounts via a real browser and saves them to CSV.",
+  "scripts": { "start": "node account-maker.js" },
+  "dependencies": { "playwright": "^1.49.0" }
+}

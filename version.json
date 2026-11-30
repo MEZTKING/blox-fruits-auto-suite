@@ -1,5 +1,5 @@
 {
-  "version": "1.1.2",
+  "version": "1.2.0",
   "url": "https://raw.githubusercontent.com/MEZTKING/blox-fruits-auto-suite/main/BloxFruitsAuto.lua",
-  "notes": "Survival update: auto retreat at low HP, auto Ken, auto respawn and return-to-anchor after death, plus standalone chest fixes retained."
+  "notes": "Bot toolkit: Playwright account maker, Loot Bot Mode, Join Server By ID, plus survival/godmode from 1.1.2."
 }

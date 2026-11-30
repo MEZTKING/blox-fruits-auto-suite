@@ -3,7 +3,7 @@
   ⚔️  BLOX FRUITS AUTO SUITE  ⚔️
   Auto Farm • Fast Attack • Auto Raid • Fruit Mastery • Sea Events • Race V4
 --------------------------------------------------------------------------------
-  Version : 1.1.2
+  Version : 1.2.0
   Type    : Script Hub (single file, no external dependencies)
   Tested on executor API : Delta / Fluxus / Hydrogen / Arceus X / AWP style
 --------------------------------------------------------------------------------
@@ -70,7 +70,7 @@ local CommE = Remotes and Remotes:FindFirstChild("CommE")
 -- CONFIG (everything here is saved/loaded by the Settings tab)
 --==============================================================================
 local Config = {
-	Version = "1.1.2",
+	Version = "1.2.0",
 	AutoUpdate = true,
 	UpdateBase = "https://raw.githubusercontent.com/MEZTKING/blox-fruits-auto-suite/main/",
 
@@ -97,6 +97,9 @@ local Config = {
 	SkillV = false,
 	AutoHaki = false,
 	AutoKen = false,
+	GodMode = true,
+	AutoPhoenix = true,
+	AutoBuddha = false,
 	AutoRetreat = true,
 	RetreatAt = 35,
 	HealTo = 65,
@@ -119,6 +122,8 @@ local Config = {
 	SeaEvent = false,
 	SeaRange = 2500,
 	AutoBoat = true,
+	BotMode = false,
+	AutoHop = true,
 
 	-- Race V4
 	AutoV4 = false,
@@ -1336,6 +1341,7 @@ local State = {
 	MasteryNotified = false,
 	HookBusy = false,
 	Dead = false,
+	LastLootAt = 0,
 }
 
 local function onceNotify(id, title, text, cooldown)
@@ -1405,11 +1411,48 @@ function Survival.onSpawn(char)
 	end)
 end
 
+local lastPhoenix = 0
+local buddhaAt = 0
+local lastBuddhaZ = 0
+
 function Survival.tick()
 	local hum = getHum()
 	local hrp = getHRP()
 	if not hum or hum.Health <= 0 or not hrp then
 		return
+	end
+
+	-- Client-side health lock. Damage is server-side but the client owns its
+	-- Humanoid, so resetting health every tick makes most hits bounce back.
+	if Config.GodMode then
+		if hum.Health < hum.MaxHealth then
+			pcall(function()
+				hum.Health = hum.MaxHealth
+			end)
+		end
+	end
+
+	-- Phoenix heal (X) whenever it is equipped.
+	if Config.AutoPhoenix and os.clock() - lastPhoenix > 2.5 and hum.Health / math.max(hum.MaxHealth, 1) < 0.85 then
+		local tool = getTool()
+		if tool and string.find(string.lower(tool.Name), "phoenix", 1, true) then
+			lastPhoenix = os.clock()
+			pressKey("X")
+		end
+	end
+
+	-- Buddha: equip and transform once when enabled.
+	if Config.AutoBuddha and os.clock() - buddhaAt > 3 then
+		buddhaAt = os.clock()
+		local tool = getTool()
+		if not (tool and string.find(string.lower(tool.Name), "buddha", 1, true)) then
+			if equipTool("Buddha") then
+				lastBuddhaZ = os.clock()
+			end
+		elseif os.clock() - lastBuddhaZ > 25 then
+			lastBuddhaZ = os.clock()
+			pressKey("Z")
+		end
 	end
 	local maxHealth = hum.MaxHealth > 0 and hum.MaxHealth or 100
 	local percent = (hum.Health / maxHealth) * 100
@@ -1541,10 +1584,45 @@ local function nearestChest(maxDist)
 	return best
 end
 
+local function hopServer()
+	local ok, body = pcall(function()
+		return game:HttpGet("https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?sortOrder=Asc&limit=100")
+	end)
+	if not ok then
+		return false
+	end
+	local okDecode, data = pcall(function()
+		return game:GetService("HttpService"):JSONDecode(body)
+	end)
+	if not okDecode or type(data) ~= "table" or type(data.data) ~= "table" then
+		return false
+	end
+	local candidates = {}
+	for _, server in ipairs(data.data) do
+		if tonumber(server.playing) and tonumber(server.maxPlayers) and tonumber(server.playing) < tonumber(server.maxPlayers) - 2 then
+			candidates[#candidates + 1] = server.id
+		end
+	end
+	if #candidates == 0 then
+		return false
+	end
+	local id = candidates[math.random(1, #candidates)]
+	pcall(function()
+		game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, id, LocalPlayer)
+	end)
+	return true
+end
+
 local Loot = {}
 
 function Loot.tick()
 	if not (Config.AutoChest or Config.AutoFruit) then
+		return
+	end
+	if Config.BotMode and Config.AutoHop and os.clock() - (State.LastLootAt or 0) > 60 then
+		State.LastLootAt = os.clock()
+		notify("Bot", "No loot for 60s - hopping server.")
+		hopServer()
 		return
 	end
 	if not humanoidAlive() or Survival.busy() then
@@ -1552,7 +1630,7 @@ function Loot.tick()
 	end
 
 	if Config.AutoChest then
-		local chest = nearestChest(1500)
+		local chest = nearestChest(Config.BotMode and 5000 or 1500)
 		if chest then
 			teleportTo(chest.Position, true, 3)
 			task.wait(0.12)
@@ -1562,17 +1640,19 @@ function Loot.tick()
 				usePrompt(prompt)
 			end
 			touchPart(chest)
+			State.LastLootAt = os.clock()
 			task.wait(0.1)
 		end
 	end
 
 	if Config.AutoFruit then
 		refreshWorldCache()
-		local fruit = nearestFrom(WorldCache.Fruits, 2000)
+		local fruit = nearestFrom(WorldCache.Fruits, Config.BotMode and 6000 or 2000)
 		if fruit then
 			teleportTo(fruit.Position, true, 3)
 			task.wait(0.25)
 			touchPart(fruit)
+			State.LastLootAt = os.clock()
 			task.wait(0.15)
 		end
 	end
@@ -2335,11 +2415,14 @@ toggle(CombatPage, "Auto Equip Weapon", "AutoEquip")
 paragraph(CombatPage, "Skills only fire while an enemy is within 90 studs. Haki is toggled every 5s.")
 
 section(CombatPage, "Survival")
+toggle(CombatPage, "Client GodMode (HP lock)", "GodMode")
 toggle(CombatPage, "Auto Retreat When Low HP", "AutoRetreat")
 slider(CombatPage, "Retreat Below HP %", "RetreatAt", 10, 70, 5, "%")
 toggle(CombatPage, "Auto Respawn", "AutoRespawn")
 toggle(CombatPage, "Return After Respawn", "ReturnAfterDeath")
 toggle(CombatPage, "Auto Ken Dodge (K)", "AutoKen")
+toggle(CombatPage, "Auto Phoenix Heal", "AutoPhoenix")
+toggle(CombatPage, "Auto Buddha Form", "AutoBuddha")
 paragraph(CombatPage, "Retreat floats you above the fight until you heal, then drops you back. Respawn uses the game's respawn remote; Return teleports you back to where you died.")
 
 --==============================================================================
@@ -2506,6 +2589,45 @@ toggle(SettingsPage, "Notifications", "Notifications")
 toggle(SettingsPage, "Anti AFK", "AntiAfk")
 toggle(SettingsPage, "Hop Server On Death", "HopOnDeath")
 paragraph(SettingsPage, "Hotkeys: Right Shift = toggle menu, End = unload.")
+
+section(SettingsPage, "Bot / Multi-account")
+toggle(SettingsPage, "Loot Bot Mode (wide range + hop)", "BotMode")
+toggle(SettingsPage, "Auto Hop Empty Servers", "AutoHop")
+button(SettingsPage, "Copy This Server ID", nil, function()
+	if typeof(setclipboard) == "function" then
+		setclipboard(game.JobId)
+		notify("Server", "Job ID copied. Paste it in the bot's Join box.")
+	else
+		notify("Server", "Job ID: " .. tostring(game.JobId), 12)
+	end
+end)
+local jobBox = create("TextBox", SettingsPage, {
+	Size = UDim2.new(1, 0, 0, 28),
+	BackgroundColor3 = PANEL,
+	BorderSizePixel = 0,
+	Font = Enum.Font.Gotham,
+	TextSize = 11,
+	TextColor3 = TEXT,
+	TextXAlignment = Enum.TextXAlignment.Left,
+	PlaceholderText = "Paste a server Job ID to join...",
+	PlaceholderColor3 = MUTED,
+	Text = "",
+	ClearTextOnFocus = false,
+})
+corner(jobBox, 7)
+create("UIPadding", jobBox, { PaddingLeft = UDim.new(0, 8) })
+button(SettingsPage, "Join Server By ID", nil, function()
+	local id = (jobBox.Text or ""):gsub("%s", "")
+	if id == "" then
+		notify("Server", "Paste a Job ID first.")
+		return
+	end
+	notify("Server", "Teleporting to server...")
+	pcall(function()
+		game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, id, LocalPlayer)
+	end)
+end)
+paragraph(SettingsPage, "Multi-account: run this on your main, press Copy This Server ID, then paste it into the same box on the bot account and Join. Use Loot Bot Mode on the bot to sweep fruits and chests server-wide.")
 
 section(SettingsPage, "Updates")
 toggle(SettingsPage, "Auto Update On Launch", "AutoUpdate")

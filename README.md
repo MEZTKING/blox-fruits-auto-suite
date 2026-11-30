@@ -31,6 +31,10 @@ The menu opens on the **Farm** tab. Toggles save themselves to
 
 ---
 
+## Bot accounts
+
+Need alts to sweep a server? [`bot/`](bot/README.md) has a Playwright account maker plus a **Loot Bot Mode** and **Join Server By ID** flow in Settings → Bot / Multi-account. See [`bot/README.md`](bot/README.md).
+
 ## Features
 
 | Tab | What it does |
