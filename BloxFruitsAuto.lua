@@ -3,7 +3,7 @@
   ⚔️  BLOX FRUITS AUTO SUITE  ⚔️
   Auto Farm • Fast Attack • Auto Raid • Fruit Mastery • Sea Events • Race V4
 --------------------------------------------------------------------------------
-  Version : 1.2.0
+  Version : 1.3.0
   Type    : Script Hub (single file, no external dependencies)
   Tested on executor API : Delta / Fluxus / Hydrogen / Arceus X / AWP style
 --------------------------------------------------------------------------------
@@ -70,7 +70,7 @@ local CommE = Remotes and Remotes:FindFirstChild("CommE")
 -- CONFIG (everything here is saved/loaded by the Settings tab)
 --==============================================================================
 local Config = {
-	Version = "1.2.0",
+	Version = "1.3.0",
 	AutoUpdate = true,
 	UpdateBase = "https://raw.githubusercontent.com/MEZTKING/blox-fruits-auto-suite/main/",
 

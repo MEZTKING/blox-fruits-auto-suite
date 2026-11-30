@@ -17,7 +17,7 @@ the whole thing once, in order.
 
 | Device | Use this | Official page |
 | --- | --- | --- |
-| Windows 10 / 11 | **JJSploit** (free, no key, direct download) | `JJSploit-portable.zip` in this folder |
+| Windows 10 / 11 | **BloxFruitsAuto-Launcher.exe** (bundles JJSploit) | `BloxFruitsAuto-Launcher.exe` in this folder |
 | Windows, better compatibility | Xeno (free, no key, ad-link download) | <https://www.xeno.now/> |
 | Android | **Arceus X** (free, no key) | <https://spdmteam.com/> |
 | Android, alternate | Delta (free, key required) | <https://deltaexploits.gg/> |
@@ -36,19 +36,19 @@ random alternative.
 
 ## Step 2 — install it
 
-### Windows (JJSploit — nothing to unlock)
+### Windows (launcher — easiest)
 
-`JJSploit-portable.zip` is included next to this file, so there is **no
-ad link and no key**. It is a portable build mirrored from WeAreDevs.
+`BloxFruitsAuto-Launcher.exe` is included and has everything wired up.
 
-1. Extract the zip anywhere permanent (e.g. `C:\JJSploit`).
-2. Run `JJSploit-portable.exe`. SmartScreen may warn → **More info → Run anyway**.
-3. Open **Roblox**, join **Blox Fruits**, and wait until your character is standing in the world.
-4. Use JJSploit's **Attach** button, paste the one-liner into its script box and execute.
+1. Run the launcher. SmartScreen may warn → **More info → Run anyway**.
+2. Click **Copy script** (or **Copy one-line loader**).
+3. Click **Extract bundled JJSploit** — it unpacks the executor and opens the folder.
+4. Run `JJSploit-portable.exe`, click **Open Blox Fruits** in the launcher, join and spawn.
+5. Attach JJSploit, paste into its script box and execute.
 
-> SHA-256 of `JJSploit-portable.zip`:
-> `bbd235754dddeb645136e166a6d52cdf301bb55a26e3f68f43184258087f9b7f`
-> Doubt the mirror? The source is <https://wearedevs.net/d/JJSploit>.
+> SHA-256 of `BloxFruitsAuto-Launcher.exe`:
+> `e9824d4d9d2bd78b61bd29cd6a04d6194fb84a54d2ff4446cea2ef4104af3011`
+> The executor inside comes from <https://wearedevs.net/d/JJSploit>.
 
 ### Windows (alternate: Xeno — no key, but one LootLabs page)
 

@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "url": "https://raw.githubusercontent.com/MEZTKING/blox-fruits-auto-suite/main/BloxFruitsAuto.lua",
-  "notes": "Bot toolkit: Playwright account maker, Loot Bot Mode, Join Server By ID, plus survival/godmode from 1.1.2."
+  "notes": "Windows launcher exe (copy script + extract executor + update check), bot toolkit retained."
 }

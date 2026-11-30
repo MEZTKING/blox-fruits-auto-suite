@@ -14,7 +14,7 @@ draggable, mobile-scaled UI, keyboard shortcuts, config saving and ESP.
 
 ## Quick start
 
-1. Install an executor (Windows: JJSploit (included), Android: Arceus X, iPhone: Delta) — see [`SETUP.md`](SETUP.md).
+1. Windows: run `BloxFruitsAuto-Launcher.exe` and press **Copy script**. Android/iPhone: install Arceus X / Delta — see [`SETUP.md`](SETUP.md).
 2. Join **Blox Fruits**, wait until your character has loaded, then paste this into the executor:
 
    ```lua
