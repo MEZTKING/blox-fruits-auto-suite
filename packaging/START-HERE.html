@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blox Fruits Auto Suite — start here</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 22px 16px 60px;
+    background: radial-gradient(1200px 500px at 50% -200px, #2a1f55, #0d0d14 60%);
+    color: #ececf6; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 25px; margin: 6px 0 4px; letter-spacing: -0.3px; }
+  .sub { color: #a8a8c0; margin: 0 0 22px; }
+  .card {
+    background: rgba(26, 26, 38, 0.9); border: 1px solid #34345a;
+    border-radius: 14px; padding: 18px 18px 16px; margin: 0 0 14px;
+  }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.8px; color: #a78bfa; margin: 0 0 10px; }
+  ol, ul { margin: 0; padding-left: 22px; }
+  li { margin: 0 0 8px; }
+  a { color: #9db4ff; }
+  table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #2c2c44; }
+  th { color: #a8a8c0; font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; }
+  .code {
+    display: flex; gap: 8px; align-items: stretch; margin: 10px 0 6px;
+  }
+  code {
+    flex: 1; display: block; padding: 12px; background: #0b0b12; border: 1px solid #3b3b60;
+    border-radius: 9px; font: 13px/1.5 ui-monospace, Consolas, monospace;
+    color: #d6ccff; word-break: break-all; user-select: all;
+  }
+  button {
+    cursor: pointer; border: 0; border-radius: 9px; padding: 0 16px;
+    background: #7c5cff; color: white; font: 600 13px system-ui, sans-serif;
+  }
+  button:hover { background: #6a4ae6; }
+  button.done { background: #2f9e67; }
+  .warn { border-left: 3px solid #f2b84b; }
+  .muted { color: #9a9ab2; font-size: 13px; }
+  details { border-top: 1px solid #2c2c44; padding: 10px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: #b8b8cc; margin: 8px 0 0; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px;
+    background: #2a2350; color: #c9baff; margin-left: 6px; vertical-align: 2px; }
+  footer { color: #77778f; font-size: 12px; margin-top: 26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>⚔️ Blox Fruits Auto Suite</h1>
+  <p class="sub">Auto farm, fast attack, raids, fruit mastery, sea events and V4 — one small script.</p>
+
+  <div class="card warn">
+    <h2>Before you start</h2>
+    <ul>
+      <li>You need an <strong>executor</strong>. Roblox can't run <code>.lua</code> files by itself.</li>
+      <li>Delta asks for a <strong>key</strong> first. That box takes the short key from Delta's link — <strong>not</strong> the script. Arceus X skips this entirely.</li>
+      <li>Use an <strong>alt account</strong> the first time.</li>
+      <li>No executor needs your Roblox password. Only download from the links below.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>1 · Install an executor</h2>
+    <table>
+      <tr><th>Device</th><th>Use</th></tr>
+      <tr><td>Windows 10 / 11</td><td><a href="JJSploit-portable.zip" download>JJSploit</a> — included next to this page <span class="badge">free · no key · no links</span></td></tr>
+      <tr><td>Android</td><td><a href="https://spdmteam.com/" target="_blank" rel="noreferrer">Arceus X</a> <span class="badge">free · no key</span></td></tr>
+      <tr><td>iPhone / iPad</td><td><a href="https://deltaexploits.gg/" target="_blank" rel="noreferrer">Delta iOS</a> <span class="badge">key required</span></td></tr>
+    </table>
+    <p class="muted">No key and no ad links on Windows (JJSploit is bundled). Arceus X on Android starts immediately. Delta is
+      the fallback (Android/iOS) but has an ad-link key page. If one is broken after a Roblox
+      update, wait or check
+      <a href="https://roscripts.io/executors" target="_blank" rel="noreferrer">roscripts.io/executors</a>.
+      Solara (Windows) also works if you prefer it.</p>
+  </div>
+
+  <div class="card">
+    <h2>2 · Attach it</h2>
+    <ol>
+      <li>Install the executor and grant it <strong>display over other apps</strong> (Android asks on first launch).</li>
+      <li>Open <strong>Roblox</strong> and join <strong>Blox Fruits</strong>.</li>
+      <li>Wait until your character is standing in the world.</li>
+      <li>Tap the executor's floating icon, then press <strong>Attach / Inject</strong>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>3 · Run the script</h2>
+    <p>Copy this line, paste it into the executor, press <strong>Execute</strong>:</p>
+    <div class="code">
+      <code id="cmd">loadstring(game:HttpGet("https://raw.githubusercontent.com/MEZTKING/blox-fruits-auto-suite/main/BloxFruitsAuto.lua"))()</code>
+      <button id="copy" type="button">Copy</button>
+    </div>
+    <p class="muted">Backup line if the main host is blocked:</p>
+    <div class="code">
+      <code>loadstring(game:HttpGet("https://h.uguu.se/OgjBZRllhicO.lua"))()</code>
+    </div>
+    <p class="muted">If both links fail, open <code>BloxFruitsAuto.lua</code> in Notepad, select all,
+      copy, paste the whole file into the executor and execute. Same script.</p>
+  </div>
+
+  <div class="card">
+    <h2>4 · Use it</h2>
+    <ol>
+      <li>The menu opens on the <strong>Farm</strong> tab.</li>
+      <li>Go to <strong>Settings → Presets → Auto Farm</strong>.</li>
+      <li>Equip a sword or fruit (fast attack does nothing with empty hands).</li>
+      <li>Turn on <strong>Fast Attack</strong> on the <strong>Combat</strong> tab, then start <strong>Auto Farm</strong>.</li>
+      <li><strong>Right Shift</strong> hides/shows the menu. <strong>End</strong> unloads. <strong>Settings → Stop All Features</strong> stops everything.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>On a phone?</h2>
+    <ul>
+      <li>The menu opens by itself (no keyboard needed) and scales to your screen. Drag the title bar to move it, tap <strong>—</strong> to minimise.</li>
+      <li>Fast attack, farming and raids work. Skill keys and auto-sail depend on the executor — tap skills manually if they don't fire.</li>
+      <li>On a weak phone, turn off ESP/chest/fruit collection and raise Attack Delay to 0.15–0.2 s.</li>
+      <li>iPhone needs sideloading and a free Apple ID re-signed every 7 days. Android + Arceus X is the easiest combo.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Problems</h2>
+    <details><summary>"attempt to call a nil value"</summary><p>The executor isn't attached. Attach it first, then execute.</p></details>
+    <details><summary>Nothing happens</summary><p>Roblox updated and broke the executor. Update the executor or switch to the other one.</p></details>
+    <details><summary>Menu doesn't appear</summary><p>Wait 3–5 seconds, or re-execute after your character has fully loaded.</p></details>
+    <details><summary>One-liner errors</summary><p>Use the copy-the-file method from step 3.</p></details>
+    <details><summary>Phone won't paste</summary><p>Long-press the executor's code box → Paste. Use Gboard's clipboard if the button is hidden.</p></details>
+    <details><summary>Raid/Temple teleport lands in the wrong spot</summary><p>Walk to the NPC or Temple and press the matching "Set position" button on that tab.</p></details>
+  </div>
+
+  <footer>
+    Full feature list: README.md · Detailed setup: SETUP.md · Verify the script with CHECKSUMS.txt.
+    <br>Not affiliated with Gamer Robot Inc. Use at your own risk.
+  </footer>
+</div>
+<script>
+  const btn = document.getElementById('copy');
+  btn.addEventListener('click', async () => {
+    const text = document.getElementById('cmd').textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(document.getElementById('cmd'));
+      const sel = getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      document.execCommand('copy');
+    }
+    btn.textContent = 'Copied';
+    btn.classList.add('done');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1800);
+  });
+</script>
+</body>
+</html>

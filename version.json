@@ -1,0 +1,5 @@
+{
+  "version": "1.1.0",
+  "url": "https://raw.githubusercontent.com/MEZTKING/blox-fruits-auto-suite/main/BloxFruitsAuto.lua",
+  "notes": "GitHub hosting + built-in updater (Settings -> Updates), Windows executor bundled in the package."
+}

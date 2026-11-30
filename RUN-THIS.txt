@@ -1,0 +1,15 @@
+BLOX FRUITS AUTO SUITE — one-liner
+=================================
+
+1. Install an executor:  Windows: run JJSploit-portable.exe from the included zip (no key, no links)
+                         https://spdmteam.com/          (Android, no key)
+                         https://deltaexploits.gg/      (iPhone only, key)
+2. Attach / inject it into Roblox, then join Blox Fruits.
+3. Paste this one line into the executor and execute it:
+
+loadstring(game:HttpGet("https://raw.githubusercontent.com/MEZTKING/blox-fruits-auto-suite/main/BloxFruitsAuto.lua"))()
+
+4. Press RIGHT SHIFT to open the menu.
+   Settings -> Presets -> Auto Farm, then enable Fast Attack and equip a weapon.
+
+Full walkthrough: SETUP.md
