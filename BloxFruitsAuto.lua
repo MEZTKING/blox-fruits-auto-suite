@@ -3,7 +3,7 @@
   ⚔️  BLOX FRUITS AUTO SUITE  ⚔️
   Auto Farm • Fast Attack • Auto Raid • Fruit Mastery • Sea Events • Race V4
 --------------------------------------------------------------------------------
-  Version : 1.0.0
+  Version : 1.1.0
   Type    : Script Hub (single file, no external dependencies)
   Tested on executor API : Delta / Fluxus / Hydrogen / Arceus X / AWP style
 --------------------------------------------------------------------------------

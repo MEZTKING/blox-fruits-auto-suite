@@ -43,6 +43,10 @@ The menu opens on the **Farm** tab. Toggles save themselves to
 | **Race V4** | Teleports to the Temple of Time, triggers nearby trial prompts, hunts trial mobs, attempts awakening, auto-fires the V4 ability. |
 | **Settings** | Enemy / chest / fruit ESP, notifications, anti-AFK, hop-on-death, presets, save/load/reset config, unload. |
 
+### Updates
+
+The script checks `version.json` on GitHub three seconds after launch and self-updates when a newer version exists. Toggle it in **Settings → Updates**; **Check For Updates Now** forces a check.
+
 ### Presets
 
 - **Auto Farm** — farm, fast attack, skills, quests, chests, fruits.
