@@ -35,7 +35,7 @@ The menu opens on the **Farm** tab. Toggles save themselves to
 
 | Tab | What it does |
 | --- | --- |
-| **Farm** | Auto quest accept/turn-in, auto accept reward, selected-mob farming, "everything nearby", bring-mob, auto chests, auto fruits, teleports to targets. |
+| **Farm** | Auto quest accept/turn-in, auto accept reward, selected-mob farming, "everything nearby", bring-mob, teleports to targets. Chests/fruits are on the same tab but work independently of Auto Farm. |
 | **Combat** | Fast attack (tool activation and/or `CommE` remote), adjustable attack delay, auto skills Z/X/C/V, auto Haki, auto weapon equip. |
 | **Raid** | Auto buy chip, auto start raid, teleport to the raid NPC, auto chest/reward pickup, fast attack inside raids. |
 | **Mastery** | Equips a chosen fruit, spams its attacks/skills at nearby enemies, optional farm assist. |

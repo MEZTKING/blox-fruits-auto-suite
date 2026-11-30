@@ -3,7 +3,7 @@
   ⚔️  BLOX FRUITS AUTO SUITE  ⚔️
   Auto Farm • Fast Attack • Auto Raid • Fruit Mastery • Sea Events • Race V4
 --------------------------------------------------------------------------------
-  Version : 1.1.0
+  Version : 1.1.1
   Type    : Script Hub (single file, no external dependencies)
   Tested on executor API : Delta / Fluxus / Hydrogen / Arceus X / AWP style
 --------------------------------------------------------------------------------
@@ -70,7 +70,7 @@ local CommE = Remotes and Remotes:FindFirstChild("CommE")
 -- CONFIG (everything here is saved/loaded by the Settings tab)
 --==============================================================================
 local Config = {
-	Version = "1.1.0",
+	Version = "1.1.1",
 	AutoUpdate = true,
 	UpdateBase = "https://raw.githubusercontent.com/MEZTKING/blox-fruits-auto-suite/main/",
 
@@ -1408,6 +1408,92 @@ local function nearestFrom(list, maxDist)
 	return best
 end
 
+local function touchPart(part)
+	local hrp = getHRP()
+	if not hrp or not part then
+		return
+	end
+	if typeof(firetouchinterest) == "function" then
+		pcall(firetouchinterest, hrp, part, 0)
+		task.wait(0.05)
+		pcall(firetouchinterest, hrp, part, 1)
+	else
+		pcall(function()
+			hrp.CFrame = CFrame.new(part.Position + Vector3.new(0, 2, 0))
+		end)
+	end
+end
+
+-- Chests are workspace children whose name contains "Chest"; they are collected by touch.
+local chestCache = { list = {}, at = 0 }
+
+local function nearestChest(maxDist)
+	if os.clock() - chestCache.at > 1 then
+		chestCache.at = os.clock()
+		local list = {}
+		for _, v in ipairs(workspace:GetChildren()) do
+			if string.find(string.lower(v.Name), "chest", 1, true) then
+				local part = v:IsA("BasePart") and v or (v.PrimaryPart or v:FindFirstChildWhichIsA("BasePart"))
+				if part then
+					list[#list + 1] = part
+				end
+			end
+		end
+		chestCache.list = list
+	end
+	local hrp = getHRP()
+	if not hrp then
+		return nil
+	end
+	local best, bestD = nil, maxDist or 1500
+	for _, part in ipairs(chestCache.list) do
+		if part and part.Parent then
+			local d = (hrp.Position - part.Position).Magnitude
+			if d < bestD then
+				best, bestD = part, d
+			end
+		end
+	end
+	return best
+end
+
+local Loot = {}
+
+function Loot.tick()
+	if not (Config.AutoChest or Config.AutoFruit) then
+		return
+	end
+	if not humanoidAlive() then
+		return
+	end
+
+	if Config.AutoChest then
+		local chest = nearestChest(1500)
+		if chest then
+			teleportTo(chest.Position, true, 3)
+			task.wait(0.12)
+			local prompt = chest:FindFirstChildOfClass("ProximityPrompt")
+				or (chest.Parent and chest.Parent:FindFirstChildOfClass("ProximityPrompt"))
+			if prompt then
+				usePrompt(prompt)
+			end
+			touchPart(chest)
+			task.wait(0.1)
+		end
+	end
+
+	if Config.AutoFruit then
+		refreshWorldCache()
+		local fruit = nearestFrom(WorldCache.Fruits, 2000)
+		if fruit then
+			teleportTo(fruit.Position, true, 3)
+			task.wait(0.25)
+			touchPart(fruit)
+			task.wait(0.15)
+		end
+	end
+end
+
 --==============================================================================
 -- QUEST HELPERS
 --==============================================================================
@@ -1542,26 +1628,6 @@ function Farm.tick()
 			or (State.RaidStartedAt > 0 and os.clock() - State.RaidStartedAt < 20)
 		if starting then
 			return -- let the raid module teleport to the NPC / enter the raid first
-		end
-	end
-
-	if Config.AutoChest then
-		refreshWorldCache()
-		local chest = nearestFrom(WorldCache.Chests, raidNow and 500 or 1200)
-		if chest then
-			teleportTo(chest.Position, true, 3)
-			task.wait(0.18)
-			usePrompt(chest:FindFirstChildOfClass("ProximityPrompt") or (chest.Parent and chest.Parent:FindFirstChildOfClass("ProximityPrompt")))
-			task.wait(0.2)
-		end
-	end
-
-	if Config.AutoFruit then
-		refreshWorldCache()
-		local fruit = nearestFrom(WorldCache.Fruits, 2000)
-		if fruit then
-			teleportTo(fruit.Position, true, 3)
-			task.wait(0.3)
 		end
 	end
 
@@ -2112,7 +2178,7 @@ toggle(FarmPage, "Bring Mobs To Player", "BringMob")
 slider(FarmPage, "Farm Range", "FarmRange", 50, 2000, 10, " studs")
 
 section(FarmPage, "Collect")
-toggle(FarmPage, "Auto Collect Chests", "AutoChest")
+toggle(FarmPage, "Auto Collect Chests (works alone)", "AutoChest")
 toggle(FarmPage, "Auto Collect Fruits", "AutoFruit")
 
 section(FarmPage, "Mob Selection")
@@ -2586,7 +2652,7 @@ task.spawn(function()
 	end
 end)
 
-for _, mod in ipairs({ Raid, Mastery, Sea, V4 }) do
+for _, mod in ipairs({ Raid, Loot, Mastery, Sea, V4 }) do
 	task.spawn(function()
 		while alive() do
 			local ok, err = pcall(mod.tick)
