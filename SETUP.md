@@ -15,7 +15,7 @@ the whole thing once, in order.
 
 | Device | Use this | Official page |
 | --- | --- | --- |
-| Windows 10 / 11 | **JJSploit** (free, no key, direct download) | `Windows-Executor-JJSploit.zip` in this folder |
+| Windows 10 / 11 | **JJSploit** (free, no key, direct download) | `JJSploit-portable.zip` in this folder |
 | Windows, better compatibility | Xeno (free, no key, ad-link download) | <https://www.xeno.now/> |
 | Android | **Arceus X** (free, no key) | <https://spdmteam.com/> |
 | Android, alternate | Delta (free, key required) | <https://deltaexploits.gg/> |
@@ -36,7 +36,7 @@ random alternative.
 
 ### Windows (JJSploit — nothing to unlock)
 
-`Windows-Executor-JJSploit.zip` is included next to this file, so there is **no
+`JJSploit-portable.zip` is included next to this file, so there is **no
 ad link and no key**. It is a portable build mirrored from WeAreDevs.
 
 1. Extract the zip anywhere permanent (e.g. `C:\JJSploit`).
@@ -44,7 +44,7 @@ ad link and no key**. It is a portable build mirrored from WeAreDevs.
 3. Open **Roblox**, join **Blox Fruits**, and wait until your character is standing in the world.
 4. Use JJSploit's **Attach** button, paste the one-liner into its script box and execute.
 
-> SHA-256 of `Windows-Executor-JJSploit.zip`:
+> SHA-256 of `JJSploit-portable.zip`:
 > `bbd235754dddeb645136e166a6d52cdf301bb55a26e3f68f43184258087f9b7f`
 > Doubt the mirror? The source is <https://wearedevs.net/d/JJSploit>.
 
