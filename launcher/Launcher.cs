@@ -25,11 +25,11 @@ namespace BloxFruitsAuto
 
     class LauncherForm : Form
     {
-        const string RAW = "https://raw.githubusercontent.com/MEZTKING/blox-fruits-auto-suite/main/";
-        const string LOADER = "https://cdn.jsdelivr.net/gh/MEZTKING/blox-fruits-auto-suite@main/loader.lua";
-        const string SCRIPT = "https://cdn.jsdelivr.net/gh/MEZTKING/blox-fruits-auto-suite@main/BloxFruitsAuto.lua";
+        const string LOADER = "https://files.catbox.moe/qnkb1c.lua";
+        const string MANIFEST = "https://files.catbox.moe/42az7c.json";
         const string REPO = "https://github.com/MEZTKING/blox-fruits-auto-suite";
-        const string APP_VERSION = "1.0.1";
+        const string APP_VERSION = "1.1.0";
+        const string SCRIPT_VERSION = "1.4.0";
 
         Label status;
         Label versionLabel;
@@ -84,7 +84,7 @@ namespace BloxFruitsAuto
             statusTimer = new Timer();
             statusTimer.Interval = 5000;
             statusTimer.Tick += (s, e) => { statusTimer.Stop(); SetStatus(""); };
-            Shown += async (s, e) => await CheckLatest();
+            Shown += async (s, e) => { StoreScript(); await CheckLatest(); };
         }
 
         Label AddLabel(string text, int x, int y, float size, FontStyle style, Color color)
@@ -135,13 +135,32 @@ namespace BloxFruitsAuto
             statusTimer.Start();
         }
 
-        async void CopyScript()
+        string ScriptPath()
         {
-            SetStatus("Downloading latest script…");
-            var body = await Fetch(SCRIPT);
-            if (body == null) { SetStatus("Could not reach GitHub. Copy from the repo instead.", true); return; }
+            return Path.Combine(ExecutorDir(), "script.lua");
+        }
+
+        void StoreScript()
+        {
+            try
+            {
+                using (var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("script.lua"))
+                {
+                    if (stream == null) return;
+                    using (var file = File.Create(ScriptPath())) stream.CopyTo(file);
+                }
+            }
+            catch { }
+        }
+
+        void CopyScript()
+        {
+            var path = ScriptPath();
+            if (!File.Exists(path)) StoreScript();
+            if (!File.Exists(path)) { SetStatus("Local script missing — re-download the launcher.", true); return; }
+            var body = File.ReadAllText(path);
             Clipboard.SetText(body);
-            SetStatus("Script copied (" + body.Length / 1024 + " KB). Paste it into the executor.");
+            SetStatus("Local script copied (" + body.Length / 1024 + " KB). Paste it into the executor.");
         }
 
         void CopyLoader()
@@ -211,7 +230,7 @@ namespace BloxFruitsAuto
 
         async Task CheckLatest()
         {
-            var json = await Fetch(RAW + "version.json");
+            var json = await Fetch(MANIFEST);
             if (json == null)
             {
                 versionLabel.Text = "Offline — could not check GitHub.";
@@ -220,7 +239,7 @@ namespace BloxFruitsAuto
             }
             var m = Regex.Match(json, "\"version\"\\s*:\\s*\"([0-9.]+)\"");
             if (!m.Success) return;
-            versionLabel.Text = "Latest script: v" + m.Groups[1].Value + "  ·  launcher " + APP_VERSION;
+            versionLabel.Text = "Latest: v" + m.Groups[1].Value + "  ·  installed v" + SCRIPT_VERSION + "  ·  launcher " + APP_VERSION;
             versionLabel.ForeColor = Color.FromArgb(185, 238, 106);
         }
 

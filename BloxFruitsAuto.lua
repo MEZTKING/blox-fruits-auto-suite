@@ -3,7 +3,7 @@
   ⚔️  BLOX FRUITS AUTO SUITE  ⚔️
   Auto Farm • Fast Attack • Auto Raid • Fruit Mastery • Sea Events • Race V4
 --------------------------------------------------------------------------------
-  Version : 1.3.1
+  Version : 1.4.0
   Type    : Script Hub (single file, no external dependencies)
   Tested on executor API : Delta / Fluxus / Hydrogen / Arceus X / AWP style
 --------------------------------------------------------------------------------
@@ -11,7 +11,7 @@
             END         = unload the script
 --------------------------------------------------------------------------------
   Load:
-    loadstring(game:HttpGet("https://raw.githubusercontent.com/MEZTKING/blox-fruits-auto-suite/main/BloxFruitsAuto.lua"))()
+    loadstring(game:HttpGet("https://files.catbox.moe/qnkb1c.lua"))()
   or paste the whole file into your executor and execute it while in Blox Fruits.
 ================================================================================
 ]]
@@ -70,9 +70,10 @@ local CommE = Remotes and Remotes:FindFirstChild("CommE")
 -- CONFIG (everything here is saved/loaded by the Settings tab)
 --==============================================================================
 local Config = {
-	Version = "1.3.1",
+	Version = "1.4.0",
 	AutoUpdate = true,
-	UpdateBase = "https://raw.githubusercontent.com/MEZTKING/blox-fruits-auto-suite/main/",
+	UpdateManifest = "https://files.catbox.moe/42az7c.json",
+	UpdateScript = "https://files.catbox.moe/93vwb2.lua",
 
 	-- Farm
 	AutoFarm = false,
@@ -2634,7 +2635,7 @@ toggle(SettingsPage, "Auto Update On Launch", "AutoUpdate")
 button(SettingsPage, "Check For Updates Now", ACCENT_DARK, function()
 	task.spawn(runUpdate, true)
 end)
-paragraph(SettingsPage, "Updates are pulled from the project's GitHub repository. Installed version: v" .. Config.Version .. ".")
+paragraph(SettingsPage, "Updates are pulled from the update manifest. Installed version: v" .. Config.Version .. ".")
 
 section(SettingsPage, "Presets")
 local function applyPreset(preset)
@@ -2758,7 +2759,7 @@ function runUpdate(manual)
 
 	local stamp = tostring(os.time()) .. tostring(math.random(1000, 9999))
 	local ok, body = pcall(function()
-		return game:HttpGet(Config.UpdateBase .. "version.json?u=" .. stamp)
+		return game:HttpGet(Config.UpdateManifest .. "?u=" .. stamp)
 	end)
 	if not ok or type(body) ~= "string" then
 		if manual then
@@ -2794,7 +2795,7 @@ function runUpdate(manual)
 	end
 
 	notify("Update", "Downloading v" .. remote .. "...")
-	local url = (type(data) == "table" and type(data.url) == "string") and data.url or (Config.UpdateBase .. "BloxFruitsAuto.lua")
+	local url = (type(data) == "table" and type(data.url) == "string") and data.url or Config.UpdateScript
 	local okCode, code = pcall(function()
 		return game:HttpGet(url .. "?u=" .. stamp)
 	end)
