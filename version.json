@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
-  "url": "https://raw.githubusercontent.com/MEZTKING/blox-fruits-auto-suite/main/BloxFruitsAuto.lua",
-  "notes": "Windows launcher exe (copy script + extract executor + update check), bot toolkit retained."
+  "version": "1.3.1",
+  "url": "https://cdn.jsdelivr.net/gh/MEZTKING/blox-fruits-auto-suite@main/BloxFruitsAuto.lua",
+  "notes": "Copy links now use a jsDelivr loader instead of raw GitHub. Launcher 1.0.1."
 }

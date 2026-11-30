@@ -47,7 +47,7 @@ random alternative.
 5. Attach JJSploit, paste into its script box and execute.
 
 > SHA-256 of `BloxFruitsAuto-Launcher.exe`:
-> `e9824d4d9d2bd78b61bd29cd6a04d6194fb84a54d2ff4446cea2ef4104af3011`
+> `b7c18939094ce93a845078100a092c1d961ceabc4f46e399443a450dcead6d52`
 > The executor inside comes from <https://wearedevs.net/d/JJSploit>.
 
 ### Windows (alternate: Xeno — no key, but one LootLabs page)
@@ -113,7 +113,7 @@ Copy this **one line** into the executor's script box and press **Execute** whil
 you are in Blox Fruits:
 
 ```lua
-loadstring(game:HttpGet("https://raw.githubusercontent.com/MEZTKING/blox-fruits-auto-suite/main/BloxFruitsAuto.lua"))()
+loadstring(game:HttpGet("https://cdn.jsdelivr.net/gh/MEZTKING/blox-fruits-auto-suite@main/loader.lua"))()
 ```
 
 The menu opens after a couple of seconds. Press **Right Shift** to show/hide it,

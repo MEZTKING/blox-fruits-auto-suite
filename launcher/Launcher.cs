@@ -26,8 +26,10 @@ namespace BloxFruitsAuto
     class LauncherForm : Form
     {
         const string RAW = "https://raw.githubusercontent.com/MEZTKING/blox-fruits-auto-suite/main/";
+        const string LOADER = "https://cdn.jsdelivr.net/gh/MEZTKING/blox-fruits-auto-suite@main/loader.lua";
+        const string SCRIPT = "https://cdn.jsdelivr.net/gh/MEZTKING/blox-fruits-auto-suite@main/BloxFruitsAuto.lua";
         const string REPO = "https://github.com/MEZTKING/blox-fruits-auto-suite";
-        const string APP_VERSION = "1.0.0";
+        const string APP_VERSION = "1.0.1";
 
         Label status;
         Label versionLabel;
@@ -136,7 +138,7 @@ namespace BloxFruitsAuto
         async void CopyScript()
         {
             SetStatus("Downloading latest script…");
-            var body = await Fetch(RAW + "BloxFruitsAuto.lua");
+            var body = await Fetch(SCRIPT);
             if (body == null) { SetStatus("Could not reach GitHub. Copy from the repo instead.", true); return; }
             Clipboard.SetText(body);
             SetStatus("Script copied (" + body.Length / 1024 + " KB). Paste it into the executor.");
@@ -144,7 +146,7 @@ namespace BloxFruitsAuto
 
         void CopyLoader()
         {
-            Clipboard.SetText("loadstring(game:HttpGet(\"" + RAW + "BloxFruitsAuto.lua\"))()");
+            Clipboard.SetText("loadstring(game:HttpGet(\"" + LOADER + "\"))()");
             SetStatus("One-liner copied. Paste it into the executor and execute.");
         }
 

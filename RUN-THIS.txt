@@ -7,7 +7,7 @@ BLOX FRUITS AUTO SUITE — one-liner
 2. Attach / inject it into Roblox, then join Blox Fruits.
 3. Paste this one line into the executor and execute it:
 
-loadstring(game:HttpGet("https://raw.githubusercontent.com/MEZTKING/blox-fruits-auto-suite/main/BloxFruitsAuto.lua"))()
+loadstring(game:HttpGet("https://cdn.jsdelivr.net/gh/MEZTKING/blox-fruits-auto-suite@main/loader.lua"))()
 
 4. Press RIGHT SHIFT to open the menu.
    Settings -> Presets -> Auto Farm, then enable Fast Attack and equip a weapon.
