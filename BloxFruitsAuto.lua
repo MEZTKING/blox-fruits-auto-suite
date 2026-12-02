@@ -3,7 +3,7 @@
   ⚔️  BLOX FRUITS AUTO SUITE  ⚔️
   Auto Farm • Fast Attack • Auto Raid • Fruit Mastery • Sea Events • Race V4
 --------------------------------------------------------------------------------
-  Version : 1.4.0
+  Version : 1.4.1
   Type    : Script Hub (single file, no external dependencies)
   Tested on executor API : Delta / Fluxus / Hydrogen / Arceus X / AWP style
 --------------------------------------------------------------------------------
@@ -70,9 +70,9 @@ local CommE = Remotes and Remotes:FindFirstChild("CommE")
 -- CONFIG (everything here is saved/loaded by the Settings tab)
 --==============================================================================
 local Config = {
-	Version = "1.4.0",
+	Version = "1.4.1",
 	AutoUpdate = true,
-	UpdateManifest = "https://files.catbox.moe/42az7c.json",
+	UpdateManifest = "https://api.pastes.dev/4XIxap45fm",
 	UpdateScript = "https://files.catbox.moe/93vwb2.lua",
 
 	-- Farm
@@ -276,6 +276,12 @@ local function toKeyCode(key)
 end
 
 local function pressKey(key)
+	if typeof(keypress) == "function" then
+		local ok = pcall(keypress, tostring(key))
+		if ok then
+			return
+		end
+	end
 	key = toKeyCode(key)
 	pcall(function()
 		VirtualInputManager:SendKeyEvent(true, key, false, game)
@@ -515,19 +521,54 @@ local function stroke(parent, color, thickness, transparency)
 	})
 end
 
--- Destroy the old UI, if any
-local old = CoreGui:FindFirstChild("BF_AutoHub")
-if old then
-	old:Destroy()
+local function guiParents()
+	local list = {}
+	if typeof(gethui) == "function" then
+		local ok, hui = pcall(gethui)
+		if ok and hui then
+			list[#list + 1] = hui
+		end
+	end
+	pcall(function()
+		list[#list + 1] = CoreGui
+	end)
+	pcall(function()
+		list[#list + 1] = LocalPlayer:WaitForChild("PlayerGui", 5)
+	end)
+	return list
 end
 
-local Gui = create("ScreenGui", CoreGui, {
+-- Destroy the old UI wherever it lives.
+for _, parent in ipairs(guiParents()) do
+	pcall(function()
+		local old = parent:FindFirstChild("BF_AutoHub")
+		if old then
+			old:Destroy()
+		end
+	end)
+end
+
+local guiProps = {
 	Name = "BF_AutoHub",
 	ResetOnSpawn = false,
 	IgnoreGuiInset = true,
 	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 	DisplayOrder = 999,
-})
+}
+
+local Gui
+for _, parent in ipairs(guiParents()) do
+	local ok, made = pcall(function()
+		return create("ScreenGui", parent, guiProps)
+	end)
+	if ok and made then
+		Gui = made
+		break
+	end
+end
+if not Gui then
+	Gui = create("ScreenGui", LocalPlayer:WaitForChild("PlayerGui"), guiProps)
+end
 pcall(function()
 	if syn and syn.protect_gui then
 		syn.protect_gui(Gui)
@@ -1489,15 +1530,26 @@ local function refreshWorldCache()
 	WorldCache.At = os.clock()
 	local chests, fruits = {}, {}
 	local char = getChar()
-	for _, v in ipairs(workspace:GetDescendants()) do
-		if v:IsA("BasePart") then
-			if v.Name == "Chest" then
-				chests[#chests + 1] = v
-			elseif v.Name ~= "Handle" and FRUIT_SET[string.lower(v.Name)] and char and not v:IsDescendantOf(char) then
-				fruits[#fruits + 1] = v
-			elseif v.Name == "Handle" and v.Parent and v.Parent:IsA("Model") and FRUIT_SET[string.lower(v.Parent.Name)] then
-				fruits[#fruits + 1] = v
-			end
+	local function classify(v)
+		if not v:IsA("BasePart") then
+			return
+		end
+		if v.Name == "Chest" then
+			chests[#chests + 1] = v
+		elseif v.Name ~= "Handle" and FRUIT_SET[string.lower(v.Name)] and char and not v:IsDescendantOf(char) then
+			fruits[#fruits + 1] = v
+		elseif v.Name == "Handle" and v.Parent and v.Parent:IsA("Model") and FRUIT_SET[string.lower(v.Parent.Name)] then
+			fruits[#fruits + 1] = v
+		end
+	end
+	local folder = workspace:FindFirstChild("Fruits")
+	if folder then
+		for _, v in ipairs(folder:GetDescendants()) do
+			classify(v)
+		end
+	else
+		for _, v in ipairs(workspace:GetDescendants()) do
+			classify(v)
 		end
 	end
 	WorldCache.Chests = chests

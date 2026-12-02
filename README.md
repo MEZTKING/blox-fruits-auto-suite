@@ -18,7 +18,7 @@ draggable, mobile-scaled UI, keyboard shortcuts, config saving and ESP.
 2. Join **Blox Fruits**, wait until your character has loaded, then paste this into the executor:
 
    ```lua
-   loadstring(game:HttpGet("https://files.catbox.moe/qnkb1c.lua"))()
+   loadstring(game:HttpGet("https://api.pastes.dev/oeUu51b4K5"))()
    ```
 
    Or paste the contents of [`BloxFruitsAuto.lua`](BloxFruitsAuto.lua) directly.

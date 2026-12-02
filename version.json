@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
-  "url": "https://files.catbox.moe/f8czmr.lua",
-  "notes": "Generic Catbox loader (no username in copy link), launcher keeps the script locally."
+  "version": "1.4.1",
+  "url": "https://api.pastes.dev/ka7xhyCUmN",
+  "notes": "Xeno-safe UI parenting, keypress support, lighter fruit scan, pastes.dev links."
 }

@@ -25,11 +25,11 @@ namespace BloxFruitsAuto
 
     class LauncherForm : Form
     {
-        const string LOADER = "https://files.catbox.moe/qnkb1c.lua";
-        const string MANIFEST = "https://files.catbox.moe/42az7c.json";
+        const string LOADER = "https://api.pastes.dev/oeUu51b4K5";
+        const string MANIFEST = "https://api.pastes.dev/4XIxap45fm";
         const string REPO = "https://github.com/MEZTKING/blox-fruits-auto-suite";
         const string APP_VERSION = "1.1.0";
-        const string SCRIPT_VERSION = "1.4.0";
+        const string SCRIPT_VERSION = "1.4.1";
 
         Label status;
         Label versionLabel;
